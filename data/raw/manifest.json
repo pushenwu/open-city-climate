@@ -34,9 +34,125 @@
       "timeformat": "iso8601"
     },
     "path": "open_meteo/7cf8bf547f4c2c51760d.json",
-    "fetched_at": "2026-12-29T03:03:46.592903+00:00",
+    "fetched_at": "2026-12-29T03:03:46.592645+00:00",
     "sha256": "13cd517e9dfe2bf1843d85139ed64630a60118d35edb2cd33fffd5ac38dbfb02",
     "bytes": 4248044,
+    "status": 200
+  },
+  {
+    "url": "https://api.worldbank.org/v2/country/CHN/indicator/SP.POP.TOTL",
+    "params": {
+      "format": "json",
+      "per_page": 1000,
+      "date": "2015:2025"
+    },
+    "path": "world_bank/09d6e6a6488bfad2a434.json",
+    "fetched_at": "2026-12-29T03:07:32.800057+00:00",
+    "sha256": "33646adbb250810d2a3871361bdcab7b43135e01e93d79499b7b31668d0994f1",
+    "bytes": 2502,
+    "status": 200
+  },
+  {
+    "url": "https://api.worldbank.org/v2/country/CHN/indicator/AG.LND.FRST.ZS",
+    "params": {
+      "format": "json",
+      "per_page": 1000,
+      "date": "2015:2025"
+    },
+    "path": "world_bank/17f44e0519b377dd7625.json",
+    "fetched_at": "2026-12-29T03:07:45.287447+00:00",
+    "sha256": "2549d23247ee8d5a4faf2e0090a20f9b64e26a4d652066f5bc6a5036405ca06f",
+    "bytes": 2710,
+    "status": 200
+  },
+  {
+    "url": "https://api.worldbank.org/v2/country/CHN/indicator/NY.GDP.MKTP.KD.ZG",
+    "params": {
+      "format": "json",
+      "per_page": 1000,
+      "date": "2015:2025"
+    },
+    "path": "world_bank/7987ff939eb00928fb84.json",
+    "fetched_at": "2026-12-29T03:07:36.287876+00:00",
+    "sha256": "f0139071da5757eb0c2870d387f888d6c3f09d74f2e696e0aef0f69511ef29c2",
+    "bytes": 2678,
+    "status": 200
+  },
+  {
+    "url": "https://api.worldbank.org/v2/country/CHN/indicator/NY.GDP.PCAP.CD",
+    "params": {
+      "format": "json",
+      "per_page": 1000,
+      "date": "2015:2025"
+    },
+    "path": "world_bank/81a95997134d6555a712.json",
+    "fetched_at": "2026-12-29T03:06:52.691056+00:00",
+    "sha256": "c512acae5a0fcbf3bc3fd691aa8b5c352ff543722007499dba45cbf197aad976",
+    "bytes": 2721,
+    "status": 200
+  },
+  {
+    "url": "https://api.worldbank.org/v2/country/CHN/indicator/EN.GHG.CO2.PC.CE.AR5",
+    "params": {
+      "format": "json",
+      "per_page": 1000,
+      "date": "2015:2025"
+    },
+    "path": "world_bank/aa563252b15be70881b0.json",
+    "fetched_at": "2026-12-29T03:07:42.235982+00:00",
+    "sha256": "12032f84e738680e074d28c98a8cd64515958205134a1e536d813b68da31eed6",
+    "bytes": 3281,
+    "status": 200
+  },
+  {
+    "url": "https://api.worldbank.org/v2/country/CHN/indicator/EN.ATM.PM25.MC.M3",
+    "params": {
+      "format": "json",
+      "per_page": 1000,
+      "date": "2015:2025"
+    },
+    "path": "world_bank/bf766425a4b613a0cde6.json",
+    "fetched_at": "2026-12-29T03:07:48.424860+00:00",
+    "sha256": "4e7104f1ca8c76080c9086537c86403fb646b8cd86e178ae40bda7f97156b499",
+    "bytes": 3189,
+    "status": 200
+  },
+  {
+    "url": "https://api.worldbank.org/v2/country/CHN/indicator/SP.URB.TOTL.IN.ZS",
+    "params": {
+      "format": "json",
+      "per_page": 1000,
+      "date": "2015:2025"
+    },
+    "path": "world_bank/df44ef770794b11c6e46.json",
+    "fetched_at": "2026-12-29T03:07:33.248026+00:00",
+    "sha256": "facc0ec0ee4b2f15d3f8d403eefbab161c70e3a558d9a0448d9ee48bc256a0cf",
+    "bytes": 2886,
+    "status": 200
+  },
+  {
+    "url": "https://api.worldbank.org/v2/country/CHN/indicator/EG.USE.PCAP.KG.OE",
+    "params": {
+      "format": "json",
+      "per_page": 1000,
+      "date": "2015:2025"
+    },
+    "path": "world_bank/e7e1e7d692792d545912.json",
+    "fetched_at": "2026-12-29T03:07:39.245875+00:00",
+    "sha256": "39525f6797927ce01b95b5b2b328da79c315e44b3193fd143f05e1d3433b3e66",
+    "bytes": 2918,
+    "status": 200
+  },
+  {
+    "url": "https://api.worldbank.org/v2/country/CHN",
+    "params": {
+      "format": "json",
+      "per_page": 1000
+    },
+    "path": "world_bank_meta/5680261dd9de260eff90.json",
+    "fetched_at": "2026-12-29T03:07:51.136451+00:00",
+    "sha256": "41ad4105d6f1768be13a96cfcd6258b605e9ea2eb8b55550cda258c7a095245f",
+    "bytes": 506,
     "status": 200
   }
 ]

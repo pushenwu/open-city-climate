@@ -1,0 +1,13 @@
+city_id,city_name,city_name_zh,country_iso3,timezone,is_capital,requested_latitude,requested_longitude,grid_latitude,grid_longitude,coordinate_snap_km,grid_elevation_m,utc_offset_seconds_api,first_date,last_date,row_count,notes
+beijing,Beijing,北京,CHN,Asia/Shanghai,True,39.9042,116.4074,39.89455,116.35983,4.197,47.0,28800,2015-01-01,2026-12-24,4376,
+shanghai,Shanghai,上海,CHN,Asia/Shanghai,False,31.2304,121.4737,31.247803,121.5,3.162,5.0,28800,2015-01-01,2026-12-24,4376,
+guangzhou,Guangzhou,广州,CHN,Asia/Shanghai,False,23.1291,113.2644,23.163443,113.27749,4.047,17.0,28800,2015-01-01,2026-12-24,4376,
+shenzhen,Shenzhen,深圳,CHN,Asia/Shanghai,False,22.5431,114.0579,22.530754,114.08714,3.302,13.0,28800,2015-01-01,2026-12-24,4376,
+chengdu,Chengdu,成都,CHN,Asia/Shanghai,False,30.5728,104.0668,30.544815,104.08235,3.45,485.0,28800,2015-01-01,2026-12-24,4376,
+wuhan,Wuhan,武汉,CHN,Asia/Shanghai,False,30.5928,114.3055,30.615112,114.27562,3.786,15.0,28800,2015-01-01,2026-12-24,4376,
+xian,Xi'an,西安,CHN,Asia/Shanghai,False,34.3416,108.9398,34.340946,108.99497,5.066,380.0,28800,2015-01-01,2026-12-24,4376,
+harbin,Harbin,哈尔滨,CHN,Asia/Shanghai,False,45.8038,126.535,45.79965,126.54029,0.617,122.0,28800,2015-01-01,2026-12-24,4376,
+urumqi,Urumqi,乌鲁木齐,CHN,Asia/Shanghai,False,43.8256,87.6168,43.83128,87.549164,5.462,836.0,28800,2015-01-01,2026-12-24,4376,Geographically ~UTC+6 but observes Asia/Shanghai (UTC+8). Daily aggregates are therefore shifted ~2 h against local solar time.
+lhasa,Lhasa,拉萨,CHN,Asia/Shanghai,False,29.6525,91.1721,29.63093,91.14716,3.4,3660.0,28800,2015-01-01,2026-12-24,4376,High-altitude city (~3650 m); ERA5 grid elevation differs markedly from city elevation.
+kunming,Kunming,昆明,CHN,Asia/Shanghai,False,25.0389,102.7183,25.06151,102.70474,2.861,1895.0,28800,2015-01-01,2026-12-24,4376,
+chongqing,Chongqing,重庆,CHN,Asia/Shanghai,False,29.563,106.5516,29.56063,106.5625,1.087,251.0,28800,2015-01-01,2026-12-24,4376,
