@@ -18,6 +18,7 @@ from .fetch import Fetcher, RateLimitError
 from .merge import aggregate_annual, merge_annual
 from .quality import CheckResult, check_indicators, check_merge, check_weather
 from .report import OUTPUT_FILENAMES, write_data_dictionary, write_quality_report
+from .viz import write_dashboard
 from .source_open_meteo import fetch_weather
 from .source_world_bank import fetch_country_metadata, fetch_indicators
 
@@ -113,6 +114,9 @@ def build(force: bool = False, limit: int | None = None) -> int:
     write_data_dictionary(cfg, outputs)
     write_quality_report(cfg, results, run_meta, weather, indicators)
     _log(f"  wrote docs/DATA_DICTIONARY.md and docs/QUALITY_REPORT.md")
+
+    dash = write_dashboard(cfg, weather, merged, city_dim, country_dim, indicators)
+    _log(f"  wrote {Path(dash).name}")
 
     blocking = [r for r in results if r.blocking]
     if blocking:

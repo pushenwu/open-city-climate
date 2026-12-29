@@ -97,6 +97,15 @@ def test_build_writes_reports(wired):
     assert (wired.docs_dir / "QUALITY_REPORT.md").exists()
 
 
+def test_build_writes_dashboard(wired):
+    cli.build()
+    dash = wired.docs_dir / "dashboard.html"
+    assert dash.exists()
+    text = dash.read_text(encoding="utf-8")
+    assert "<!DOCTYPE html>" in text
+    assert "const DATA = {" in text
+
+
 def test_build_writes_manifest(wired):
     cli.build()
     assert (wired.raw_dir / "manifest.json").exists()

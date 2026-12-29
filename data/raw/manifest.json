@@ -14,9 +14,29 @@
       "timeformat": "iso8601"
     },
     "path": "open_meteo/4835a2461efe4193cb16.json",
-    "fetched_at": "2026-12-29T02:04:52.223291+00:00",
+    "fetched_at": "2026-12-29T02:04:52.222992+00:00",
     "sha256": "359b5da14d1ef2c39dcd4f82cd8e399b04774bacf2089cf0dfbf209d947555e2",
     "bytes": 4241803,
+    "status": 200
+  },
+  {
+    "url": "https://archive-api.open-meteo.com/v1/archive",
+    "params": {
+      "latitude": "34.3416,45.8038,43.8256,29.6525,25.0389,29.5630",
+      "longitude": "108.9398,126.5350,87.6168,91.1721,102.7183,106.5516",
+      "start_date": "2015-01-01",
+      "end_date": "2026-12-24",
+      "daily": "temperature_2m_max,temperature_2m_min,temperature_2m_mean,apparent_temperature_max,apparent_temperature_min,apparent_temperature_mean,precipitation_sum,rain_sum,snowfall_sum,precipitation_hours,sunrise,sunset,sunshine_duration,daylight_duration,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,shortwave_radiation_sum,et0_fao_evapotranspiration,weather_code",
+      "timezone": "Asia/Shanghai,Asia/Shanghai,Asia/Shanghai,Asia/Shanghai,Asia/Shanghai,Asia/Shanghai",
+      "temperature_unit": "celsius",
+      "wind_speed_unit": "kmh",
+      "precipitation_unit": "mm",
+      "timeformat": "iso8601"
+    },
+    "path": "open_meteo/7cf8bf547f4c2c51760d.json",
+    "fetched_at": "2026-12-29T03:03:46.592903+00:00",
+    "sha256": "13cd517e9dfe2bf1843d85139ed64630a60118d35edb2cd33fffd5ac38dbfb02",
+    "bytes": 4248044,
     "status": 200
   }
 ]
