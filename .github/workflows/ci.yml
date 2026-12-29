@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest -v
+
+      - name: Verify the published data still validates
+        run: |
+          if [ -f data/processed/weather_daily.csv ]; then
+            python - <<'PY'
+            import sys, pandas as pd
+            sys.path.insert(0, "src")
+            from open_city_climate.config import load_config
+            from open_city_climate.quality import check_weather, check_indicators
+
+            cfg = load_config()
+            weather = pd.read_csv("data/processed/weather_daily.csv")
+            city_dim = pd.read_csv("data/processed/city_dim.csv")
+            indicators = pd.read_csv("data/processed/country_indicators.csv")
+
+            results = check_weather(weather, city_dim) + check_indicators(indicators, cfg.countries)
+            blocking = [r for r in results if r.blocking]
+            for r in results:
+                print(f"[{r.status}] {r.name}: {r.detail}")
+            if blocking:
+                sys.exit(f"{len(blocking)} blocking check(s) failed")
+            PY
+          else
+            echo "no published data yet; skipping"
+          fi

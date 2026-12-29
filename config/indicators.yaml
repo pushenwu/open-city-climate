@@ -1,0 +1,75 @@
+# World Bank country-level indicators.
+#
+# Every id below was probed against the live API on 2026-12-29 and confirmed to
+# return data. Two commonly-cited ids are deliberately absent because the World
+# Bank has archived them and they now return
+#   {"message":[{"id":"175","key":"Invalid format", ...}]}
+# instead of data:
+#   - EN.ATM.CO2E.PC  (CO2 emissions, metric tons per capita)
+#   - EN.ATM.CO2E.KT  (CO2 emissions, kt)
+# `EN.GHG.CO2.PC.CE.AR5` is the maintained successor for per-capita CO2.
+#
+# `plausible_range` is a soft QC bound, not a hard physical limit: values
+# outside it are flagged for review, never silently dropped or clipped.
+
+source:
+  name: World Bank Open Data
+  endpoint: https://api.worldbank.org/v2
+  license: CC BY 4.0
+  version: 2
+  # NOTE: multi-country queries MUST use ";" as separator. "," returns
+  #   {"message":[{"id":"120","key":"Invalid value", ...}]}
+
+year_range: [2015, 2025]
+
+indicators:
+  - id: NY.GDP.PCAP.CD
+    name: gdp_per_capita_usd
+    label: GDP per capita (current US$)
+    unit: USD
+    plausible_range: [0, 250000]
+
+  - id: SP.POP.TOTL
+    name: population_total
+    label: Population, total
+    unit: persons
+    plausible_range: [0, 2000000000]
+
+  - id: SP.URB.TOTL.IN.ZS
+    name: urban_population_pct
+    label: Urban population (% of total population)
+    unit: percent
+    plausible_range: [0, 100]
+
+  - id: NY.GDP.MKTP.KD.ZG
+    name: gdp_growth_pct
+    label: GDP growth (annual %)
+    unit: percent
+    plausible_range: [-60, 60]
+
+  - id: EG.USE.PCAP.KG.OE
+    name: energy_use_kg_oil_per_capita
+    label: Energy use (kg of oil equivalent per capita)
+    unit: kg oil equivalent
+    plausible_range: [0, 30000]
+
+  - id: EN.GHG.CO2.PC.CE.AR5
+    name: co2_tonnes_per_capita
+    label: CO2 emissions excluding LULUCF per capita (t CO2e)
+    unit: t CO2e
+    plausible_range: [0, 100]
+
+  - id: AG.LND.FRST.ZS
+    name: forest_area_pct
+    label: Forest area (% of land area)
+    unit: percent
+    plausible_range: [0, 100]
+
+  - id: EN.ATM.PM25.MC.M3
+    name: pm25_annual_ug_m3
+    label: PM2.5 air pollution, mean annual exposure
+    unit: ug/m3
+    plausible_range: [0, 500]
+    notes: >-
+      Notoriously gappy: the most recent 1-2 years are usually null because
+      the underlying satellite/ground fusion lags. A good missing-data case.

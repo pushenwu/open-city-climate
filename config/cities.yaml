@@ -1,0 +1,346 @@
+# City dimension seed for open-city-climate.
+#
+# `latitude` / `longitude` are the *requested* city-centre coordinates.
+# Open-Meteo snaps every request to the centre of its ERA5 grid cell, so the
+# API response carries slightly different coordinates. The pipeline keeps both
+# and reports the snap distance -- see `grid_latitude` / `grid_longitude` in
+# data/processed/city_dim.csv.
+#
+# `timezone` is the IANA zone used to define a local calendar day. For Chinese
+# cities this is Asia/Shanghai everywhere, including Urumqi, which sits in
+# geographical UTC+6 but keeps Beijing time -- a deliberate mismatch that the
+# pipeline documents rather than silently corrects.
+
+meta:
+  description: 42 cities spanning 22 countries, chosen for climate-zone and income-level spread
+  crs: WGS84
+  year_range: [2015, 2026]
+
+cities:
+  # --- China (20) ---
+  - id: beijing
+    name: Beijing
+    name_zh: 北京
+    country_iso3: CHN
+    latitude: 39.9042
+    longitude: 116.4074
+    timezone: Asia/Shanghai
+    is_capital: true
+  - id: shanghai
+    name: Shanghai
+    name_zh: 上海
+    country_iso3: CHN
+    latitude: 31.2304
+    longitude: 121.4737
+    timezone: Asia/Shanghai
+  - id: guangzhou
+    name: Guangzhou
+    name_zh: 广州
+    country_iso3: CHN
+    latitude: 23.1291
+    longitude: 113.2644
+    timezone: Asia/Shanghai
+  - id: shenzhen
+    name: Shenzhen
+    name_zh: 深圳
+    country_iso3: CHN
+    latitude: 22.5431
+    longitude: 114.0579
+    timezone: Asia/Shanghai
+  - id: chengdu
+    name: Chengdu
+    name_zh: 成都
+    country_iso3: CHN
+    latitude: 30.5728
+    longitude: 104.0668
+    timezone: Asia/Shanghai
+  - id: wuhan
+    name: Wuhan
+    name_zh: 武汉
+    country_iso3: CHN
+    latitude: 30.5928
+    longitude: 114.3055
+    timezone: Asia/Shanghai
+  - id: xian
+    name: Xi'an
+    name_zh: 西安
+    country_iso3: CHN
+    latitude: 34.3416
+    longitude: 108.9398
+    timezone: Asia/Shanghai
+  - id: harbin
+    name: Harbin
+    name_zh: 哈尔滨
+    country_iso3: CHN
+    latitude: 45.8038
+    longitude: 126.5350
+    timezone: Asia/Shanghai
+  - id: urumqi
+    name: Urumqi
+    name_zh: 乌鲁木齐
+    country_iso3: CHN
+    latitude: 43.8256
+    longitude: 87.6168
+    timezone: Asia/Shanghai
+    notes: >-
+      Geographically ~UTC+6 but observes Asia/Shanghai (UTC+8). Daily
+      aggregates are therefore shifted ~2 h against local solar time.
+  - id: lhasa
+    name: Lhasa
+    name_zh: 拉萨
+    country_iso3: CHN
+    latitude: 29.6525
+    longitude: 91.1721
+    timezone: Asia/Shanghai
+    notes: High-altitude city (~3650 m); ERA5 grid elevation differs markedly from city elevation.
+  - id: kunming
+    name: Kunming
+    name_zh: 昆明
+    country_iso3: CHN
+    latitude: 25.0389
+    longitude: 102.7183
+    timezone: Asia/Shanghai
+  - id: chongqing
+    name: Chongqing
+    name_zh: 重庆
+    country_iso3: CHN
+    latitude: 29.5630
+    longitude: 106.5516
+    timezone: Asia/Shanghai
+  - id: nanjing
+    name: Nanjing
+    name_zh: 南京
+    country_iso3: CHN
+    latitude: 32.0603
+    longitude: 118.7969
+    timezone: Asia/Shanghai
+  - id: hangzhou
+    name: Hangzhou
+    name_zh: 杭州
+    country_iso3: CHN
+    latitude: 30.2741
+    longitude: 120.1551
+    timezone: Asia/Shanghai
+  - id: qingdao
+    name: Qingdao
+    name_zh: 青岛
+    country_iso3: CHN
+    latitude: 36.0671
+    longitude: 120.3826
+    timezone: Asia/Shanghai
+  - id: shenyang
+    name: Shenyang
+    name_zh: 沈阳
+    country_iso3: CHN
+    latitude: 41.8057
+    longitude: 123.4315
+    timezone: Asia/Shanghai
+  - id: sanya
+    name: Sanya
+    name_zh: 三亚
+    country_iso3: CHN
+    latitude: 18.2528
+    longitude: 109.5120
+    timezone: Asia/Shanghai
+  - id: lanzhou
+    name: Lanzhou
+    name_zh: 兰州
+    country_iso3: CHN
+    latitude: 36.0611
+    longitude: 103.8343
+    timezone: Asia/Shanghai
+  - id: zhengzhou
+    name: Zhengzhou
+    name_zh: 郑州
+    country_iso3: CHN
+    latitude: 34.7466
+    longitude: 113.6253
+    timezone: Asia/Shanghai
+  - id: changsha
+    name: Changsha
+    name_zh: 长沙
+    country_iso3: CHN
+    latitude: 28.2282
+    longitude: 112.9388
+    timezone: Asia/Shanghai
+
+  # --- East / Southeast / South Asia ---
+  - id: tokyo
+    name: Tokyo
+    name_zh: 东京
+    country_iso3: JPN
+    latitude: 35.6762
+    longitude: 139.6503
+    timezone: Asia/Tokyo
+    is_capital: true
+  - id: seoul
+    name: Seoul
+    name_zh: 首尔
+    country_iso3: KOR
+    latitude: 37.5665
+    longitude: 126.9780
+    timezone: Asia/Seoul
+    is_capital: true
+  - id: singapore
+    name: Singapore
+    name_zh: 新加坡
+    country_iso3: SGP
+    latitude: 1.3521
+    longitude: 103.8198
+    timezone: Asia/Singapore
+    is_capital: true
+  - id: bangkok
+    name: Bangkok
+    name_zh: 曼谷
+    country_iso3: THA
+    latitude: 13.7563
+    longitude: 100.5018
+    timezone: Asia/Bangkok
+    is_capital: true
+  - id: mumbai
+    name: Mumbai
+    name_zh: 孟买
+    country_iso3: IND
+    latitude: 19.0760
+    longitude: 72.8777
+    timezone: Asia/Kolkata
+    notes: Half-hour UTC offset (+05:30) -- a useful edge case for offset handling.
+  - id: dubai
+    name: Dubai
+    name_zh: 迪拜
+    country_iso3: ARE
+    latitude: 25.2048
+    longitude: 55.2708
+    timezone: Asia/Dubai
+
+  # --- Europe ---
+  - id: london
+    name: London
+    name_zh: 伦敦
+    country_iso3: GBR
+    latitude: 51.5074
+    longitude: -0.1278
+    timezone: Europe/London
+    is_capital: true
+  - id: paris
+    name: Paris
+    name_zh: 巴黎
+    country_iso3: FRA
+    latitude: 48.8566
+    longitude: 2.3522
+    timezone: Europe/Paris
+    is_capital: true
+  - id: berlin
+    name: Berlin
+    name_zh: 柏林
+    country_iso3: DEU
+    latitude: 52.5200
+    longitude: 13.4050
+    timezone: Europe/Berlin
+    is_capital: true
+  - id: madrid
+    name: Madrid
+    name_zh: 马德里
+    country_iso3: ESP
+    latitude: 40.4168
+    longitude: -3.7038
+    timezone: Europe/Madrid
+    is_capital: true
+  - id: moscow
+    name: Moscow
+    name_zh: 莫斯科
+    country_iso3: RUS
+    latitude: 55.7558
+    longitude: 37.6173
+    timezone: Europe/Moscow
+    is_capital: true
+  - id: longyearbyen
+    name: Longyearbyen
+    name_zh: 朗伊尔城
+    country_iso3: NOR
+    latitude: 78.2232
+    longitude: 15.6267
+    timezone: Arctic/Longyearbyen
+    notes: >-
+      Polar night / midnight sun. The API returns sentinel sunrise/sunset
+      values (T00:00) instead of nulls during these periods.
+      Also: no World Bank city-level data; country-level only.
+
+  # --- Americas ---
+  - id: new_york
+    name: New York
+    name_zh: 纽约
+    country_iso3: USA
+    latitude: 40.7128
+    longitude: -74.0060
+    timezone: America/New_York
+  - id: los_angeles
+    name: Los Angeles
+    name_zh: 洛杉矶
+    country_iso3: USA
+    latitude: 34.0522
+    longitude: -118.2437
+    timezone: America/Los_Angeles
+  - id: mexico_city
+    name: Mexico City
+    name_zh: 墨西哥城
+    country_iso3: MEX
+    latitude: 19.4326
+    longitude: -99.1332
+    timezone: America/Mexico_City
+    is_capital: true
+  - id: sao_paulo
+    name: Sao Paulo
+    name_zh: 圣保罗
+    country_iso3: BRA
+    latitude: -23.5505
+    longitude: -46.6333
+    timezone: America/Sao_Paulo
+  - id: buenos_aires
+    name: Buenos Aires
+    name_zh: 布宜诺斯艾利斯
+    country_iso3: ARG
+    latitude: -34.6037
+    longitude: -58.3816
+    timezone: America/Argentina/Buenos_Aires
+    is_capital: true
+
+  # --- Africa ---
+  - id: cairo
+    name: Cairo
+    name_zh: 开罗
+    country_iso3: EGY
+    latitude: 30.0444
+    longitude: 31.2357
+    timezone: Africa/Cairo
+    is_capital: true
+  - id: lagos
+    name: Lagos
+    name_zh: 拉各斯
+    country_iso3: NGA
+    latitude: 6.5244
+    longitude: 3.3792
+    timezone: Africa/Lagos
+  - id: johannesburg
+    name: Johannesburg
+    name_zh: 约翰内斯堡
+    country_iso3: ZAF
+    latitude: -26.2041
+    longitude: 28.0473
+    timezone: Africa/Johannesburg
+
+  # --- Oceania ---
+  - id: sydney
+    name: Sydney
+    name_zh: 悉尼
+    country_iso3: AUS
+    latitude: -33.8688
+    longitude: 151.2093
+    timezone: Australia/Sydney
+  - id: auckland
+    name: Auckland
+    name_zh: 奥克兰
+    country_iso3: NZL
+    latitude: -36.8485
+    longitude: 174.7633
+    timezone: Pacific/Auckland

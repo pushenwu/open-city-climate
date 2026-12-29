@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Raw API payloads: regenerable via `make fetch`, so they stay out of git.
+# The manifest (url, params, sha256, fetched_at) IS committed so every
+# published dataset can be traced back to an exact request.
+data/raw/**/*.json
+!data/raw/manifest.json
+
+# Local scratch
+.DS_Store
+Thumbs.db
+*.log

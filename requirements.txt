@@ -1,0 +1,6 @@
+pandas>=2.2
+numpy>=1.26
+requests>=2.31
+PyYAML>=6.0
+tzdata>=2024.1          # required by zoneinfo on Windows
+pytest>=8.0
