@@ -26,30 +26,50 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
-      - name: Run tests
+      - name: Run offline test suite
         run: python -m pytest -v
 
-      - name: Verify the published data still validates
+      - name: Validate published data
         run: |
-          if [ -f data/processed/weather_daily.csv ]; then
-            python - <<'PY'
-            import sys, pandas as pd
-            sys.path.insert(0, "src")
-            from open_city_climate.config import load_config
-            from open_city_climate.quality import check_weather, check_indicators
+          python - <<'PY'
+          import sys
+          from pathlib import Path
 
-            cfg = load_config()
-            weather = pd.read_csv("data/processed/weather_daily.csv")
-            city_dim = pd.read_csv("data/processed/city_dim.csv")
-            indicators = pd.read_csv("data/processed/country_indicators.csv")
+          sys.path.insert(0, "src")
+          import pandas as pd
 
-            results = check_weather(weather, city_dim) + check_indicators(indicators, cfg.countries)
-            blocking = [r for r in results if r.blocking]
-            for r in results:
-                print(f"[{r.status}] {r.name}: {r.detail}")
-            if blocking:
-                sys.exit(f"{len(blocking)} blocking check(s) failed")
-            PY
-          else
-            echo "no published data yet; skipping"
-          fi
+          from open_city_climate.config import load_config
+          from open_city_climate.quality import check_indicators, check_merge, check_weather
+          from open_city_climate.report import OUTPUT_FILENAMES
+
+          cfg = load_config()
+          processed = Path("data/processed")
+
+          def load(name):
+              path = processed / OUTPUT_FILENAMES[name]
+              if not path.exists():
+                  print(f"SKIP: {path} not published yet")
+                  return None
+              return pd.read_csv(path)
+
+          weather, city_dim = load("weather_daily"), load("city_dim")
+          indicators, country_dim = load("country_indicators"), load("country_dim")
+          annual = load("city_climate_annual")
+
+          if weather is None or city_dim is None or indicators is None:
+              print("no published dataset; skipping data validation")
+              sys.exit(0)
+
+          results = check_weather(weather, city_dim)
+          results += check_indicators(indicators, cfg.countries)
+          if annual is not None and country_dim is not None:
+              results += check_merge(annual, city_dim, country_dim)
+
+          for r in results:
+              print(f"[{r.status}] {r.name}: {r.detail}")
+
+          blocking = [r for r in results if r.blocking]
+          if blocking:
+              sys.exit(f"{len(blocking)} blocking check(s) failed")
+          print(f"all {len(results)} checks passed or warned")
+          PY

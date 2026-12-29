@@ -1,0 +1,52 @@
+name: Refresh data
+
+# Manual only. The pipeline pulls ~180k daily rows from Open-Meteo, whose free
+# tier meters usage by data volume (a weighted hourly budget), so a scheduled
+# refresh would burn quota for little benefit. Trigger it when you actually
+# want newer data, then review the resulting commit before it lands on main.
+
+on:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Why are you refreshing? (recorded in the commit message)"
+        required: false
+        default: "manual refresh"
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Build dataset
+        run: PYTHONPATH=src python -m open_city_climate.cli
+
+      - name: Show what changed
+        run: |
+          git --no-pager diff --stat data/ docs/ || true
+
+      - name: Commit refreshed data
+        run: |
+          if git diff --quiet -- data/ docs/; then
+            echo "no changes to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ docs/
+          git commit -m "Refresh dataset: ${{ github.event.inputs.reason }}"
+          git push
